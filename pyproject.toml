@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stackpilot-audit"
+version = "0.2.0"
+description = "Zero-dependency repository secret scanner, security anti-pattern detector, and launch-readiness scorer."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "xedotech", email = "Oviezibe.official@gmail.com" },
+]
+keywords = ["security", "devsecops", "secret-scanner", "audit", "cli", "static-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+stackpilot-audit = "stackpilot_audit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xedotech/stackpilot-audit"
+Repository = "https://github.com/xedotech/stackpilot-audit"
+Issues = "https://github.com/xedotech/stackpilot-audit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stackpilot_audit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
